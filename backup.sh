@@ -168,7 +168,7 @@ fi
 
 # The companion app is required regardless of whether we're backing up the device or not,
 # so we're installing it before the if statement
-# See ./functions/install_companion_app.sh
+# See ./functions/helper.sh
 install_companion_app
 
 remove_backup_tmp
