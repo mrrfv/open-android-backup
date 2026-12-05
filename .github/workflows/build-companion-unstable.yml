@@ -26,6 +26,9 @@ jobs:
         flutter-version-file: companion_app/pubspec.yaml
     - run: flutter pub get
       working-directory: ${{ env.working-directory }}
+    - name: Flutter reproducible builds workaround - delete NT_GNU_BUILD_ID
+      run: sed -i -e 's/-Wl,/-Wl,--build-id=none,/' ${PUB_CACHE}/hosted/*/jni-*/src/CMakeLists.txt
+      working-directory: ${{ env.working-directory }}
     - name: Setup keystore
       # TODO: Don't hardcode the keystore location (/home/runner/...)
       run: |

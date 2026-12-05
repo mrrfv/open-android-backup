@@ -39,6 +39,11 @@
             android:name="com.flutter.plugin.filepicker.FilePickerActivity"
             android:exported="true"
             android:theme="@style/FilePickerTheme" />
+        
+        <!-- Disable Hcpp (Hybrid Composition++) for Flutter embedding -->
+        <meta-data
+        android:name="io.flutter.embedding.android.EnableHcpp"
+            android:value="false" />
 
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
