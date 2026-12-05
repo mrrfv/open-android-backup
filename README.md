@@ -98,6 +98,12 @@ Just run:
 
 and the script will walk you through the process. This section covers advanced usage of this program.
 
+### Moving data to another Android device
+
+There is no direct device-to-device migration mode. To move your data, create a backup on the source device, then choose **Restore** and connect the destination device when prompted.
+
+Restoring to a newer device is expected to work when upgrading across one or two major Android versions. Results may vary across larger version gaps. Only the data types listed under [Restorable](#restorable) can be restored automatically. App data is not included, and SMS messages and call logs remain view-only.
+
 ### Hooks
 
 Open Android Backup hooks allow you to effortlessly include your own backup steps, such as those that require root or work only on specific devices, without modifying the main script. You can upload these hooks to your own GitHub repositories and share them with others.
