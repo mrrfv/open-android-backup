@@ -6,8 +6,6 @@ Open Android Backup is a tiny shell script & Flutter app that makes securely bac
 
 ![Demo](https://github.com/mrrfv/open-android-backup/raw/c86602f9e5dbc501e0eacc43fe781c352998e712/.github/images/demo.gif)
 
-**Important:** The `master` branch is reserved for development. If you are looking for a download, please go to Releases or select a tag instead.
-
 ## Data backed up
 
 ### Restorable
@@ -40,6 +38,8 @@ These things are the majority of what most people would want to keep safe, but e
 - All data is compressed using 7-Zip with configurable compression settings.
 
 ## Installation
+
+**Important:** The `master` branch is reserved for development. If you are looking for a download, please go to Releases or select a tag instead.
 
 ### Linux
 
