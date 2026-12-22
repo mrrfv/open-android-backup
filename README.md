@@ -67,17 +67,23 @@ This will automatically provide all required dependencies without affecting your
 
 Warning: macOS testing is limited, please report any issues you encounter. The default macOS bash comes with an outdated release that's incompatible with this script; use `/opt/homebrew/bin/bash` instead (see usage instructions after performing below steps).
 
-1. Install dependencies using [Homebrew](https://brew.sh/):
-
-```bash
-# Tip: Run these commands in the built-in Terminal app (or iTerm if you have that installed).
-# Install Homebrew if you haven't yet
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-# If you already have Homebrew installed, just run these 2 commands:
-brew install --cask android-platform-tools
-brew install p7zip pv bash dialog coreutils
-```
-
+1. Install dependencies
+    - [Find out](https://en.wikipedia.org/wiki/List_of_Mac_models_grouped_by_CPU_type) whether your machine has an Intel CPU (shipped with pre-2021 models) or an Apple Silicon one (can be mostly found on models from 2021 or later)
+    - Either use [Homebrew](https://brew.sh/) (for Apple silicon CPU only):
+        ```bash
+        # Tip: Run these commands in the built-in Terminal app (or iTerm if you have that installed).
+        # Install Homebrew if you haven't yet
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        # If you already have Homebrew installed, just run these 2 commands:
+        brew install --cask android-platform-tools
+        brew install p7zip pv bash dialog coreutils
+        ```
+    - Or [MacPort](https://brew.sh/) (for both Intel and Apple silicon CPUs):
+        - [Install Macport](https://www.macports.org/install.php) (if not already installed)
+        - Run the following command in the built-in Terminal app (or iTerm if you have that installed):
+          ```bash
+          sudo port install android-platform-tools p7zip pv bash dialog coreutils
+          ```
 2. Follow the steps 2 and 3 from the install guide for Linux.
 
 ### Windows
