@@ -1,6 +1,18 @@
 #!/usr/bin/env bash
 set -e
 
+# This script uses features available only in recent Bash versions, but macOS by default includes version 3.2, from 2006.
+# Re-run the script with a newer version if present.
+if (( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] < 403 )); then
+  for newer_bash in /opt/homebrew/bin/bash /usr/local/bin/bash /opt/local/bin/bash; do
+    if [ -x "$newer_bash" ] && "$newer_bash" -c '(( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 403 ))'; then
+      exec "$newer_bash" "$0" "$@"
+    fi
+  done
+  echo "Bash 4.3 or newer is required. You're running version $BASH_VERSION. On macOS, run 'brew install bash' (Homebrew) or 'sudo port install bash' (MacPorts) and try again." >&2
+  exit 1
+fi
+
 # Application metadata - don't change
 # This is used to download a stable, compatible version of the Android companion app as well as ensure backwards compatibility,
 # so it should match the tag name in GitHub Releases.
