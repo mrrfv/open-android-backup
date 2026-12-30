@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 
 create_dummy_files() {
     adb shell mkdir -p /storage/emulated/0/open-android-backup-temp
