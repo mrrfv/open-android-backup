@@ -319,7 +319,11 @@ function get_file() {
 function send_file() {
   if [ "$export_method" = 'tar' ]; then
     # COPYFILE_DISABLE and --no-xattrs stop macOS tar from adding its metadata (including "._" files) to the archive
-    (COPYFILE_DISABLE=1 tar -c --no-xattrs -C "$1" "$2" 2> /dev/null | pv -p --timer --rate --bytes | adb exec-in tar -C "$3" -xf -) || cecho "Errors occurred while restoring $2 - this file (or multiple files) might've been ignored." 1>&2
+    local tar_options=()
+    if [ "$(uname)" = "Darwin" ]; then
+      tar_options+=(--no-xattrs)
+    fi
+    (COPYFILE_DISABLE=1 tar -c "${tar_options[@]}" -C "$1" "$2" 2> /dev/null | pv -p --timer --rate --bytes | adb exec-in tar -C "$3" -xf -) || cecho "Errors occurred while restoring $2 - this file (or multiple files) might've been ignored." 1>&2
   else # we're falling back to adb push if the variable is empty/unset
     adb push "$1"/"$2" "$3" || cecho "Errors occurred while restoring $2 - this file (or multiple files) might've been ignored." 1>&2
   fi
