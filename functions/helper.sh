@@ -56,12 +56,14 @@ function enough_free_space() {
   # The script first gathers all data to ./.tmp, compresses it into an archive and finally deletes the temporary directory.
   # Therefore, we need to bear both cases in mind.
 
-  # Get device IDs to check if directories are on the same drive
-  local current_dir_device=$(stat -c %m .)
-  local target_dir_device=$(stat -c %m "$directory")
+  # Get mount points to check if directories are on the same drive
+  # We're using df because the macOS version of stat doesn't support -c
+  # The sed command keeps everything after the "Capacity" column, as mount points may contain spaces
+  local current_dir_mount=$(df -P . | tail -n 1 | sed 's/^.*[0-9]% *//')
+  local target_dir_mount=$(df -P "$directory" | tail -n 1 | sed 's/^.*[0-9]% *//')
 
   # Double required space if that's the case
-  if [ "$current_dir_device" = "$target_dir_device" ]; then
+  if [ "$current_dir_mount" = "$target_dir_mount" ]; then
     required_size=$((backup_size * 2))
   fi
 
