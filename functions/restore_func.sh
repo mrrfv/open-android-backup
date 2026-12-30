@@ -23,7 +23,7 @@ function restore_func() {
     else
       cecho "DEBUG: No Zenity, using CLI"
       get_text_input "Please provide the location of the backup archive to restore (drag-n-drop, remove quotation marks):" archive_path ""
-      archive_path=$(echo "$archive_path" | sed 's/\r$//;s/[[:space:]]*$//')  # Trim whitespace
+      archive_path=$(clean_path "$archive_path")
       cecho "Install zenity to use a graphical file chooser."
     fi
   else

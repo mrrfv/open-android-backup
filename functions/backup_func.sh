@@ -30,6 +30,7 @@ function backup_func() {
   else
     cecho "DEBUG: No Zenity, using CLI"
     get_text_input "Enter the backup location. Press Ok for the current working directory." archive_path "$(pwd)"
+    archive_path=$(clean_path "$archive_path")
     cecho "Install zenity to use a graphical directory chooser."
   fi
 

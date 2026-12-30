@@ -248,10 +248,23 @@ function get_text_input() {
       echo "Sleeping for 3 seconds to allow you to exit if needed..."
       sleep 3
     else
-      eval $result_var="'$text_input'"
+      printf -v "$result_var" '%s' "$text_input"
       break
     fi
   done
+}
+
+# Cleans up a path dragged into the terminal
+# Usage: clean_path <path>
+function clean_path() {
+  local path="${1%"${1##*[![:space:]]}"}" # Trim trailing whitespace
+
+  # Backslashes are valid in file names, so only remove them if the path doesn't exist as written
+  if [ ! -e "$path" ]; then
+    path=$(printf '%s' "$path" | sed 's/\\\(.\)/\1/g')
+  fi
+
+  printf '%s\n' "$path"
 }
 
 function remove_backup_tmp() {
