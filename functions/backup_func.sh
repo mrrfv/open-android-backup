@@ -46,26 +46,28 @@ function backup_func() {
   unset archive_path
   done
 
-  # Ask the user what data to backup
-  selected_items=$(whiptail --title "Backup data" --checklist "Select the categories of data to backup." 20 60 3 \
-    "Applications" "Installed apps" ON \
-    "Storage" "Photos, downloads, other files" ON \
-    "Contacts" "People, SMS and call logs" ON 3>&1 1>&2 2>&3)
+  # Ask the user what data to backup, unless this has already been set using environment variables
+  if [ ! -v backup_apps ] && [ ! -v backup_storage ] && [ ! -v backup_contacts ]; then
+    selected_items=$(whiptail --title "Backup data" --checklist "Select the categories of data to backup." 20 60 3 \
+      "Applications" "Installed apps" ON \
+      "Storage" "Photos, downloads, other files" ON \
+      "Contacts" "People, SMS and call logs" ON 3>&1 1>&2 2>&3)
 
-  # whiptail quotes the selected items, but dialog (used on macOS) doesn't, so we remove the quotes
-  for item in ${selected_items//\"/}; do
-    case $item in
-    "Applications")
-        backup_apps="yes"
-        ;;
-    "Storage")
-        backup_storage="yes"
-        ;;
-    "Contacts")
-        backup_contacts="yes"
-        ;;
-    esac
-  done
+    # whiptail quotes the selected items, but dialog (used on macOS) doesn't, so we remove the quotes
+    for item in ${selected_items//\"/}; do
+      case $item in
+      "Applications")
+          backup_apps="yes"
+          ;;
+      "Storage")
+          backup_storage="yes"
+          ;;
+      "Contacts")
+          backup_contacts="yes"
+          ;;
+      esac
+    done
+  fi
 
   # Ensure that there's enough space in the directory according to what is backed up
   cecho "Estimating backup size, please wait..."
