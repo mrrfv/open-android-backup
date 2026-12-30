@@ -83,6 +83,10 @@ function backup_func() {
     cecho "Enough space in the current directory. Estimated backup size: ${bkp_size_mb} MB"
   fi
 
+  # Checked before anything is exported, so that stopping here doesn't leave any data behind
+  if [ "$backup_storage" = "yes" ]; then
+    warn_about_case_clashes "$archive_path"
+  fi
 
   BACKUP_TMP_DIR="$archive_path/.tmp"
   mkdir -p "$BACKUP_TMP_DIR/Contacts" # Always created for backwards compatibility

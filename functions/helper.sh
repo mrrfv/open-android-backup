@@ -328,6 +328,49 @@ function directory_ok() {
     return 0
 }
 
+# Warns about files on the device that would overwrite each other in a case-insensitive backup location (the default on macOS)
+# Usage: warn_about_case_clashes <backup_directory>
+function warn_about_case_clashes() {
+  local testfile="$1/.oab-case-test" case_insensitive="no"
+
+  # Create a file and check whether it can also be found using an uppercase name
+  touch "$testfile"
+  if [ -e "$1/.OAB-CASE-TEST" ]; then
+    case_insensitive="yes"
+  fi
+  rm -f "$testfile"
+
+  if [ "$case_insensitive" = "no" ]; then
+    return 0
+  fi
+
+  cecho "Case insensitive file system detected. Checking for filenames that differ only in case..."
+  # Print every path that's identical to another one after converting both to lowercase
+  # We're lowercasing in Bash, as some versions of awk (e.g. the default one on Debian) only lowercase English letters
+  local -A first_seen printed
+  local path key clashes=()
+  while IFS= read -r path; do
+    key="${path,,}"
+    if [ -z "${first_seen[$key]}" ]; then
+      first_seen[$key]="$path"
+      continue
+    fi
+    if [ -z "${printed[$key]}" ]; then
+      clashes+=("${first_seen[$key]}")
+      printed[$key]=1
+    fi
+    clashes+=("$path")
+  done < <(adb shell 'find /storage/emulated/0 2>/dev/null' | tr -d '\r')
+
+  if [ ${#clashes[@]} -gt 0 ]; then
+    cecho "WARNING: the backup location doesn't distinguish between uppercase and lowercase letters, and you have clashing file names on your device:"
+    printf '%s\n' "${clashes[@]}"
+    cecho "Only one of each will be backed up. To keep them all, stop now and rename them on your device, or choose a different location."
+    cecho "Press Enter to continue anyway, or Ctrl+C to stop."
+    wait_for_enter
+  fi
+}
+
 # Prompts the user to enter and confirm a password
 # Usage: get_password_input <prompt_message> <result_variable>
 function get_password_input() {
