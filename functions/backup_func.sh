@@ -51,15 +51,16 @@ function backup_func() {
     "Storage" "Photos, downloads, other files" ON \
     "Contacts" "People, SMS and call logs" ON 3>&1 1>&2 2>&3)
 
-  for item in $selected_items; do
+  # whiptail quotes the selected items, but dialog (used on macOS) doesn't, so we remove the quotes
+  for item in ${selected_items//\"/}; do
     case $item in
-    "\"Applications\"")
+    "Applications")
         backup_apps="yes"
         ;;
-    "\"Storage\"")
+    "Storage")
         backup_storage="yes"
         ;;
-    "\"Contacts\"")
+    "Contacts")
         backup_contacts="yes"
         ;;
     esac

@@ -92,15 +92,16 @@ function restore_func() {
   fi
   selected_items=$(whiptail --title "Restore data" --checklist "Select the categories of data to restore." 20 60 3 "${whiptail_options[@]}" 3>&1 1>&2 2>&3)
 
-  for item in $selected_items; do
+  # whiptail quotes the selected items, but dialog (used on macOS) doesn't, so we remove the quotes
+  for item in ${selected_items//\"/}; do
     case $item in
-      "\"Applications\"")
+      "Applications")
         restore_apps="yes"
         ;;
-      "\"Storage\"")
+      "Storage")
         restore_storage="yes"
         ;;
-      "\"Contacts\"")
+      "Contacts")
         restore_contacts="yes"
         ;;
     esac
