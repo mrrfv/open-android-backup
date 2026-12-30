@@ -61,7 +61,10 @@ function restore_func() {
     fi
   fi
 
-  get_password_input "Enter the password to decrypt the backup archive (input will be hidden):" archive_password
+  # The password is already set if the user is using unattended mode
+  if [ -z "$archive_password" ]; then
+    get_password_input "Enter the password to decrypt the backup archive (input will be hidden):" archive_password
+  fi
   7z x "$archive_path" "-o$BACKUP_TMP_DIR" < <(echo "$archive_password")
   unset archive_password
 
@@ -90,22 +93,25 @@ function restore_func() {
     cecho "No data to restore - this archive appears to be empty. Try opening it with 7-Zip - if there is valid data inside, please file a bug report."
     exit 0
   fi
-  selected_items=$(whiptail --title "Restore data" --checklist "Select the categories of data to restore." 20 60 3 "${whiptail_options[@]}" 3>&1 1>&2 2>&3)
+  # Skip the menu if what to restore has already been set using environment variables
+  if [ ! -v restore_apps ] && [ ! -v restore_storage ] && [ ! -v restore_contacts ]; then
+    selected_items=$(whiptail --title "Restore data" --checklist "Select the categories of data to restore." 20 60 3 "${whiptail_options[@]}" 3>&1 1>&2 2>&3)
 
-  # whiptail quotes the selected items, but dialog (used on macOS) doesn't, so we remove the quotes
-  for item in ${selected_items//\"/}; do
-    case $item in
-      "Applications")
-        restore_apps="yes"
-        ;;
-      "Storage")
-        restore_storage="yes"
-        ;;
-      "Contacts")
-        restore_contacts="yes"
-        ;;
-    esac
-  done
+    # whiptail quotes the selected items, but dialog (used on macOS) doesn't, so we remove the quotes
+    for item in ${selected_items//\"/}; do
+      case $item in
+        "Applications")
+          restore_apps="yes"
+          ;;
+        "Storage")
+          restore_storage="yes"
+          ;;
+        "Contacts")
+          restore_contacts="yes"
+          ;;
+      esac
+    done
+  fi
 
   if [ "$restore_apps" = "yes" ]; then
     # Restore applications
