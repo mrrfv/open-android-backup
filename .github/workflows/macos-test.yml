@@ -12,15 +12,16 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-12
+    # arm64 macOS runners don't support nested virtualization
+    runs-on: macos-26-intel
     steps:
-    - uses: actions/checkout@v2
-    - uses: actions/setup-java@v2
+    - uses: actions/checkout@v6
+    - uses: actions/setup-java@v5
       with:
         distribution: 'zulu'
-        java-version: '11'
+        java-version: '21'
     - name: Setup Android SDK
-      uses: android-actions/setup-android@v2
+      uses: android-actions/setup-android@v4
     - name: Download Precompiled Companion App
       run: curl -L https://mrrfv.github.io/open-android-backup/preview/app-release.apk -o open-android-backup-companion.apk
     - run: brew install p7zip pv bash dialog coreutils
