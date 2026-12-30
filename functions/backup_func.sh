@@ -67,6 +67,9 @@ function backup_func() {
           ;;
       esac
     done
+  else
+    # Pre-select all items (same behavior as the menu)
+    : "${backup_apps=yes}" "${backup_storage=yes}" "${backup_contacts=yes}"
   fi
 
   # Ensure that there's enough space in the directory according to what is backed up

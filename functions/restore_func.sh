@@ -111,6 +111,11 @@ function restore_func() {
           ;;
       esac
     done
+  else
+    # Pre-select all items (same behavior as the menu)
+    [ "$apps_empty" = "yes" ] || : "${restore_apps=yes}"
+    [ "$storage_empty" = "yes" ] || : "${restore_storage=yes}"
+    [ "$contacts_empty" = "yes" ] || : "${restore_contacts=yes}"
   fi
 
   if [ "$restore_apps" = "yes" ]; then
