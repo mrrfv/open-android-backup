@@ -128,26 +128,26 @@ function restore_func() {
     fi
     # Handle split APKs
     # Find directories in the Apps directory
-    apk_dirs=$(find "$BACKUP_TMP_DIR/Apps" -mindepth 1 -maxdepth 1 -type d)
-    for apk_dir in $apk_dirs; do
+    # mapfile and arrays are used so that paths containing spaces aren't split apart
+    mapfile -t apk_dirs < <(find "$BACKUP_TMP_DIR/Apps" -mindepth 1 -maxdepth 1 -type d)
+    for apk_dir in "${apk_dirs[@]}"; do
       # Install all APKs in the directory
       # the APK files are sorted to ensure that base.apk is installed before split APKs
-      apk_files=$(find "$apk_dir" -type f -name "*.apk" | sort | tr '\n' ' ')
-      # shellcheck disable=SC2086
-      $install_cmd $apk_files
+      mapfile -t apk_files < <(find "$apk_dir" -type f -name "*.apk" | sort)
+      $install_cmd "${apk_files[@]}"
     done
 
     # Now all that's left is ensuring backwards compatibility with old backups
     # Look for APK files in the Apps directory
-    apk_files=$(find "$BACKUP_TMP_DIR/Apps" -maxdepth 1 -type f -name "*.apk" | sort)
+    mapfile -t apk_files < <(find "$BACKUP_TMP_DIR/Apps" -maxdepth 1 -type f -name "*.apk" | sort)
     # Notify if an old backup is being restored
-    if [ -n "$apk_files" ]; then
+    if [ ${#apk_files[@]} -gt 0 ]; then
       cecho "Old backup with no split APKs detected."
     fi
     # Install all APKs
     if [[ "$(uname -r | sed -n 's/.*\( *Microsoft *\).*/\1/ip')" ]]; then
       cecho "Windows/WSL detected"
-      for apk_file in $apk_files; do
+      for apk_file in "${apk_files[@]}"; do
         timeout 900 ./windows-dependencies/adb/adb.exe install "$apk_file"
       done
     else
@@ -158,7 +158,7 @@ function restore_func() {
         timeout_cmd="timeout"
       fi
 
-      for apk_file in $apk_files; do
+      for apk_file in "${apk_files[@]}"; do
         $timeout_cmd 900 adb install "$apk_file"
       done
     fi
